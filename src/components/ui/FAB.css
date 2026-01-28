@@ -1,0 +1,135 @@
+.fab-container {
+    position: fixed;
+    /* Bottom Nav is 80px high. We want FAB to "float" partially over it or just above it. 
+       Let's place it so it looks integrated. 
+       If Nav is bottom:0, height:80px.
+       FAB center should be aligned? Or sitting on top?
+       User request: "Just ABOVE the bottom navigation bar".
+       So bottom = 80px + 16px = 96px.
+    */
+    bottom: 96px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    /* High z-index to sit above everything */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    pointer-events: none;
+    /* Let clicks pass through when closed */
+}
+
+.fab-container.open {
+    pointer-events: auto;
+}
+
+.fab-main {
+    width: 56px;
+    /* Standard FAB size */
+    height: 56px;
+    border-radius: 50%;
+    background-color: var(--accent-green);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(48, 209, 88, 0.4);
+    cursor: pointer;
+    pointer-events: auto;
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.fab-main:active {
+    transform: scale(0.95);
+}
+
+.fab-plus {
+    transition: transform 0.3s ease;
+}
+
+.fab-plus.rotate {
+    transform: rotate(45deg);
+}
+
+.fab-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    opacity: 0;
+    transform: translateY(20px) scale(0.9);
+    visibility: hidden;
+    transition: all 0.25s ease-out;
+    margin-bottom: 8px;
+}
+
+.fab-container.open .fab-actions {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    visibility: visible;
+}
+
+.fab-action {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
+}
+
+/* Tooltip Label logic for FAB actions (Material Design style) */
+.fab-label {
+    position: absolute;
+    right: 50px;
+    /* To the left of the button */
+    background-color: var(--bg-card);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--text-primary);
+    font-weight: 500;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border-light);
+    white-space: nowrap;
+    opacity: 0.9;
+}
+
+.fab-icon-small {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.income .fab-icon-small {
+    background-color: var(--accent-green);
+}
+
+.expense .fab-icon-small {
+    background-color: var(--accent-red);
+}
+
+.loan .fab-icon-small {
+    background-color: var(--accent-blue);
+}
+
+.fab-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+    z-index: 999;
+    /* Below FAB wrapper */
+    animation: fadeIn 0.2s ease-out;
+    pointer-events: auto;
+}

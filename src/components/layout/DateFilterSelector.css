@@ -1,0 +1,39 @@
+.date-filter-scroll {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 12px 24px;
+    padding-bottom: 16px;
+    /* Hide Scrollbar */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.date-filter-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.date-filter-pill {
+    padding: 6px 14px;
+    border-radius: 16px;
+    font-size: 13px;
+    font-weight: 500;
+    background-color: rgba(255, 255, 255, 0.05);
+    /* Very subtle base */
+    border: 1px solid transparent;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.date-filter-pill:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.date-filter-pill.active {
+    background-color: var(--text-primary);
+    color: var(--bg-primary);
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.2);
+}

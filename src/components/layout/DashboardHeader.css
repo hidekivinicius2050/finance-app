@@ -1,0 +1,67 @@
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    padding-top: 40px;
+    /* Safe area top */
+    background: linear-gradient(180deg, rgba(14, 14, 16, 0.9) 0%, rgba(14, 14, 16, 0) 100%);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(5px);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar-placeholder {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-blue), #5E5CE6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #fff;
+    font-size: 18px;
+}
+
+.greeting {
+    display: flex;
+    flex-direction: column;
+}
+
+.greeting-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.user-name {
+    font-size: 20px;
+    color: var(--text-primary);
+    line-height: 1.1;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    position: relative;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.notification-dot {
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    width: 8px;
+    height: 8px;
+    background-color: var(--accent-red);
+    border-radius: 50%;
+    border: 2px solid var(--bg-primary);
+}

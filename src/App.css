@@ -1,0 +1,11 @@
+.app-container {
+  min-height: 100vh;
+  position: relative;
+  background-color: var(--bg-primary);
+}
+
+.main-content {
+  padding-bottom: calc(var(--nav-height) + 20px);
+  /* Env safe area */
+  animation: fadeIn 0.5s ease-out;
+}

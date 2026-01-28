@@ -1,0 +1,177 @@
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    height: var(--nav-height);
+    display: flex;
+    justify-content: space-between;
+    /* Spread items */
+    align-items: center;
+    z-index: 1000;
+    padding: 0 16px;
+    box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.4);
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 10px;
+    gap: 4px;
+    width: 60px;
+    /* Base width */
+    height: 100%;
+    transition: color 0.2s ease;
+}
+
+.nav-item.active {
+    color: var(--accent-green);
+}
+
+/* CENTER BUTTON STYLES */
+.nav-center-action {
+    width: 72px;
+    /* Occupy space in flex layout */
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+.center-fab {
+    position: absolute;
+    top: -24px;
+    /* Pop out */
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: var(--accent-green);
+    border: 5px solid var(--bg-primary);
+    /* Matching background color to create cut-out */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.center-fab:active {
+    transform: scale(0.95);
+}
+
+.center-fab.rotate {
+    transform: rotate(45deg);
+    background-color: var(--text-tertiary);
+    /* Grey out when closing? Or keep green */
+}
+
+/* ACTION MENU OVERLAY */
+.action-menu-container {
+    position: fixed;
+    bottom: var(--nav-height);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    z-index: 999;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+    /* Pass through when closed */
+}
+
+.action-menu-container.open {
+    pointer-events: auto;
+}
+
+.action-menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: -1;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s;
+}
+
+.action-menu-container.open .action-menu-overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+.action-buttons {
+    position: absolute;
+    bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform: translateY(20px) scale(0.8);
+    opacity: 0;
+    visibility: hidden;
+}
+
+.action-menu-container.open .action-buttons {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+    visibility: visible;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.ab-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.ab-label {
+    background-color: var(--bg-card);
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    color: var(--text-primary);
+    font-weight: 500;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border-light);
+}
+
+.action-btn.income .ab-icon {
+    background-color: var(--accent-green);
+}
+
+.action-btn.expense .ab-icon {
+    background-color: var(--accent-red);
+}
+
+.action-btn.loan .ab-icon {
+    background-color: var(--accent-blue);
+}
+
+.action-btn.list .ab-icon {
+    background-color: #5856D6;
+}

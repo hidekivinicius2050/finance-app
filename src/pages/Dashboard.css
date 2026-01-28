@@ -1,0 +1,135 @@
+.section-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    display: block;
+    margin-left: 4px;
+}
+
+.balance-card.simple {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    /* Remove gradient for cleaner look, or keep subtle */
+    background: linear-gradient(180deg, #1C1C1E 0%, #151517 100%);
+}
+
+.balance-card.simple::before {
+    display: none;
+    /* Remove flashy blobs for this version */
+}
+
+.balance-amount.main {
+    font-size: 36px;
+    margin-bottom: 24px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 16px;
+    border-top: 1px solid var(--divider);
+}
+
+.summary-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    margin-bottom: 4px;
+}
+
+.dot.income {
+    background-color: var(--accent-green);
+}
+
+.dot.expense {
+    background-color: var(--accent-red);
+}
+
+.s-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.s-value {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Graph Card */
+.graph-card {
+    padding: 16px;
+    padding-bottom: 0;
+}
+
+.card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+}
+
+/* Category List */
+.category-item-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    margin-bottom: 8px;
+}
+
+.cat-left {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.cat-bar-bg {
+    width: 4px;
+    height: 32px;
+    background-color: var(--bg-primary);
+    border-radius: 2px;
+    display: flex;
+    align-items: flex-end;
+}
+
+.cat-bar-fill {
+    width: 100%;
+    border-radius: 2px;
+    background-color: var(--text-secondary);
+    /* Fallback */
+}
+
+.cat-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.cat-name {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.cat-percent {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.cat-value {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--text-secondary);
+    padding: 20px;
+    font-size: 14px;
+    font-style: italic;
+}

@@ -1,0 +1,243 @@
+.add-page {
+    min-height: 100vh;
+    background-color: var(--bg-primary);
+    display: flex;
+    flex-direction: column;
+}
+
+.add-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    cursor: pointer;
+}
+
+.header-title {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.type-toggle-container {
+    padding: 0 24px;
+    margin-bottom: 30px;
+}
+
+.type-toggle {
+    background-color: var(--bg-card);
+    padding: 4px;
+    border-radius: 12px;
+    display: flex;
+    position: relative;
+}
+
+.toggle-option {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.toggle-option.active.expense {
+    background-color: var(--accent-red);
+    color: #fff;
+}
+
+.toggle-option.active.income {
+    background-color: var(--accent-green);
+    color: #fff;
+}
+
+.form-content {
+    padding: 0 24px;
+    flex: 1;
+}
+
+.amount-input-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.currency-symbol {
+    font-size: 24px;
+    color: var(--text-secondary);
+    margin-right: 8px;
+    transform: translateY(4px);
+}
+
+.amount-input {
+    background: none;
+    border: none;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--text-primary);
+    width: 200px;
+    text-align: left;
+    outline: none;
+}
+
+.amount-input.expense {
+    color: var(--accent-red);
+}
+
+.amount-input.income {
+    color: var(--accent-green);
+}
+
+/* Form Fields */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.form-input {
+    width: 100%;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-light);
+    color: var(--text-primary);
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: 16px;
+    outline: none;
+}
+
+.form-input:focus {
+    border-color: var(--text-secondary);
+}
+
+.form-row {
+    display: flex;
+    gap: 16px;
+}
+
+.form-group.half {
+    flex: 1;
+}
+
+.input-icon-wrapper {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+}
+
+.form-input.with-icon {
+    padding-left: 44px;
+}
+
+.form-footer {
+    margin-top: 40px;
+}
+
+.select-with-add {
+    display: flex;
+    gap: 8px;
+}
+
+.add-small-btn {
+    width: 48px;
+    height: 48px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    color: var(--accent-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.quick-add-form {
+    background-color: var(--bg-card);
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid var(--accent-blue-dim);
+    margin-bottom: 20px;
+}
+
+.quick-add-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.quick-add-actions button {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.quick-add-actions button.confirm {
+    color: var(--accent-blue);
+    font-weight: 600;
+}
+
+.tags-selection-scroll {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+}
+
+.tags-selection-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.tag-pill-btn {
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--border-light);
+    background-color: var(--bg-card);
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.tag-pill-btn.active {
+    background-color: var(--accent-blue-dim);
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+}
+
+.tag-pill-btn.manage {
+    border-style: dashed;
+}
+
+.mb-4 {
+    margin-bottom: 16px;
+}

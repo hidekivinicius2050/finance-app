@@ -1,0 +1,165 @@
+:root {
+  /* Premium Dark Palette */
+  --bg-primary: #0E0E10;
+  --bg-secondary: #000000;
+  --bg-card: #1C1C1E;
+  --bg-card-hover: #2C2C2E;
+
+  /* Accents */
+  --accent-green: #30D158;
+  --accent-green-dim: rgba(48, 209, 88, 0.15);
+  --accent-blue: #0A84FF;
+  --accent-blue-dim: rgba(10, 132, 255, 0.15);
+  --accent-red: #FF453A;
+  --accent-red-dim: rgba(255, 69, 58, 0.15);
+  --accent-orange: #FF9F0A;
+
+  /* Text */
+  --text-primary: #FFFFFF;
+  --text-secondary: #8E8E93;
+  --text-tertiary: #48484A;
+
+  /* Borders & Dividers */
+  --border-light: rgba(255, 255, 255, 0.1);
+  --divider: #3A3A3C;
+
+  /* Spacing & Architecture */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --nav-height: 80px;
+  --header-height: 60px;
+
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  /* Center content like a mobile frame on desktop */
+}
+
+#root {
+  width: 100%;
+  max-width: 480px;
+  /* Mobile constraint */
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  position: relative;
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+}
+
+/* Page Container wrapper for consistent padding */
+.page-container {
+  padding-bottom: 140px;
+  /* Nav (80) + FAB gap (20) + Safe Area */
+}
+
+/* Typography Utility */
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: 28px;
+}
+
+h2 {
+  font-size: 22px;
+}
+
+h3 {
+  font-size: 18px;
+}
+
+p {
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+/* Utility Classes */
+.glass {
+  background: rgba(28, 28, 30, 0.85);
+  /* Slightly more opaque for better contrast */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border-light);
+}
+
+.card {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  border: 1px solid var(--border-light);
+}
+
+.text-gradient {
+  background: linear-gradient(to right, var(--text-primary), var(--text-secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* Scrollbar Hide */
+::-webkit-scrollbar {
+  display: none;
+}
+
+.loading-screen {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: 500;
+}
